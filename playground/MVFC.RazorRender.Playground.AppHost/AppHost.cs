@@ -1,8 +1,8 @@
-﻿var builder = DistributedApplication.CreateBuilder(args);
+var builder = DistributedApplication.CreateBuilder(args);
 
 var redis = builder.AddRedis("cache");
 
-builder.AddProject<Projects.MVFC_RazorRender_Playground_Api>("razor-render-api")
+builder.AddDotnetProject("razor-render-api", "../MVFC.RazorRender.Playground.Api/MVFC.RazorRender.Playground.Api.csproj")
        .WaitFor(redis)
        .WithReference(redis);
 

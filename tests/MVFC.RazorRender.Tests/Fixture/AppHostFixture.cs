@@ -15,7 +15,17 @@ public sealed class AppHostFixture : IAsyncLifetime
 
         _appHttpClient = _appHost.CreateHttpClient("razor-render-api");
 
-        PlaygroundApi = RestService.ForGenerated<IPlaygroundApiClient>(_appHttpClient);
+        PlaygroundApi = RestService.ForGenerated<IPlaygroundApiClient>(_appHttpClient, new RefitSettings()
+        {
+            ContentSerializer = new SystemTextJsonContentSerializer(new JsonSerializerOptions(JsonSerializerDefaults.Web)
+            {
+                Converters =
+                {
+                    new JsonStringEnumConverter(JsonNamingPolicy.CamelCase),
+                },
+                TypeInfoResolver = new DefaultJsonTypeInfoResolver(),
+            }),
+        });
     }
 
     public async ValueTask DisposeAsync()

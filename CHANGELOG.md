@@ -5,6 +5,26 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.0.1] - 2026-12-26
+
+### Changed
+- Migrated `MVFC.RazorRender.Playground.AppHost` from `Aspire.AppHost.Sdk/13.6.0` to `Microsoft.NET.Sdk` and added `Aspire.Hosting.Dotnet` package reference.
+- Switched API registration in `AppHost.cs` from `AddProject<Projects.MVFC_RazorRender_Playground_Api>` to `AddDotnetProject` pointing to `../MVFC.RazorRender.Playground.Api/MVFC.RazorRender.Playground.Api.csproj`.
+- Updated `ProjectAppHost` in `MVFC.RazorRender.Tests` to target `MVFC_RazorRender_Playground_AppHost` instead of `MVFC_RazorRender_Playground_Api`.
+- Configured `RefitSettings` in `AppHostFixture` with `SystemTextJsonContentSerializer` using `JsonSerializerDefaults.Web`, camelCase `JsonStringEnumConverter`, and `DefaultJsonTypeInfoResolver` (with corresponding global usings added to `tests/MVFC.RazorRender.Tests/Usings.cs`).
+- Updated central package dependencies in `Directory.Packages.props`:
+  - Upgraded `Net10Version` from `10.0.14` to `10.0.16`.
+  - Upgraded `AspireVersion` (`Aspire.Hosting.AppHost`, `Aspire.Hosting.Testing`, and new `Aspire.Hosting.Dotnet`) from `13.6.5` to `17.0.2`.
+  - Upgraded `MessagePack` from `3.1.12` to `4.1.2`.
+  - Upgraded `MVFC.Aspire.Helpers.Redis` from `11.0.0` to `15.1.0`.
+  - Upgraded `MVFC.Pack.Analyzers` from `4.0.2` to `5.0.1`.
+  - Upgraded `coverlet.collector` from `10.1.0` to `10.1.1`.
+  - Upgraded `Microsoft.NET.Test.Sdk` from `18.12.0` to `18.13.0`.
+  - Upgraded `xunit.runner.visualstudio` from `4.0.1` to `4.0.2`.
+  - Upgraded `xunit.v3` from `4.0.3` to `4.0.4`.
+  - Upgraded `Refit` from `16.4.0` to `18.2.1`.
+  - Added `YamlDotNet` (`18.1.2`).
+
 ## [5.0.0] - 2026-11-12
 
 ### Added
@@ -222,6 +242,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+[5.0.1]: https://github.com/Marcus-V-Freitas/MVFC.RazorRender/compare/v5.0.0...v5.0.1
 [5.0.0]: https://github.com/Marcus-V-Freitas/MVFC.RazorRender/compare/v4.0.8...v5.0.0
 [4.0.8]: https://github.com/Marcus-V-Freitas/MVFC.RazorRender/compare/v4.0.7...v4.0.8
 [4.0.7]: https://github.com/Marcus-V-Freitas/MVFC.RazorRender/compare/v4.0.6...v4.0.7

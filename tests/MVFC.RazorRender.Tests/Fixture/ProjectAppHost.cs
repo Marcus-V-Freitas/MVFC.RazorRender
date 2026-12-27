@@ -1,6 +1,6 @@
 ﻿namespace MVFC.RazorRender.Tests.Fixture;
 
-internal sealed class ProjectAppHost() : DistributedApplicationFactory(typeof(MVFC_RazorRender_Playground_Api))
+internal sealed class ProjectAppHost() : DistributedApplicationFactory(typeof(MVFC_RazorRender_Playground_AppHost))
 {
     protected override void OnBuilderCreating(DistributedApplicationOptions applicationOptions, HostApplicationBuilderSettings hostOptions)
     {
